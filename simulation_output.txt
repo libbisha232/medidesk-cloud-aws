@@ -1,0 +1,60 @@
+==========================================
+MediDesk Cloud — LocalStack Setup & Test
+Timestamp: 2026-12-28T22:55:44Z
+Endpoint:  http://localhost:4566
+Region:    us-east-1
+==========================================
+
+[1/7] Waiting for LocalStack health endpoint...
+LocalStack is ready.
+
+[2/7] Checking PostgreSQL container & schema...
+                List of relations
+ Schema |      Name       | Type  |    Owner     
+--------+-----------------+-------+--------------
+ public | appointments    | table | clinic_admin
+ public | doctors         | table | clinic_admin
+ public | medical_records | table | clinic_admin
+ public | patients        | table | clinic_admin
+ public | uploaded_files  | table | clinic_admin
+ public | users           | table | clinic_admin
+(6 rows)
+
+
+[3/7] Creating S3 bucket 'medidesk-clinic-files-local' and enabling Block Public Access...
+{
+    "Location": "/medidesk-clinic-files-local",
+    "BucketArn": "arn:aws:s3:::medidesk-clinic-files-local"
+}
+
+[4/7] Creating least-privilege IAM roles (EC2 API role & Lambda role)...
+IAM Roles configured:
+---------------------------
+|        ListRoles        |
++-------------------------+
+|  medidesk-ec2-api-role  |
+|  medidesk-lambda-role   |
++-------------------------+
+
+[5/7] Packaging and deploying Lambda function 'medidesk-upload-processor'...
+Lambda ARN: arn:aws:lambda:us-east-1:000000000000:function:medidesk-upload-processor
+
+[6/7] Configuring S3 -> Lambda event notification (prefix: 'uploads/')...
+
+[7/7] Running end-to-end smoke test (S3 upload -> Lambda receipt -> CloudWatch logs)...
+Completed 56 Bytes/56 Bytes (287 Bytes/s) with 1 file(s) remainingupload: ..\..\AppData\Local\Temp\tmp.mxi99fC8t4 to s3://medidesk-clinic-files-local/uploads/smoke_test_lab_report.txt
+S3 Bucket contents:
+2026-12-29 01:57:05        336 processed/smoke_test_lab_report.txt.receipt.json
+2026-12-29 01:57:01         56 uploads/smoke_test_lab_report.txt
+
+Presigned URL test (valid 5 min):
+http://localhost:4566/medidesk-clinic-files-local/uploads/smoke_test_lab_report.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=test%2F20261228%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261228T225712Z&X-Amz-Expires=300&X-Amz-SignedHeaders=host&X-Amz-Signature=0a25ebfa59feedb7f5f98dcebf2d2622b618a520b98b746ea5096294d711d970
+
+CloudWatch log groups:
+-------------------------------------------
+|            DescribeLogGroups            |
++-----------------------------------------+
+|  /aws/lambda/medidesk-upload-processor  |
++-----------------------------------------+
+
+Setup complete. Output saved to: /c/Users/NABIL/Downloads/medidesk-localstack-starter/simulation_output.txt

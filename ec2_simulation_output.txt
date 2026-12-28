@@ -1,0 +1,121 @@
+==========================================
+MediDesk Cloud - EC2 Simulation & Evidence
+Timestamp: 2026-12-28T22:57:15Z
+Endpoint:  http://localhost:4566
+Region:    us-east-1
+==========================================
+
+[1/6] Default VPC: vpc-12fa1da22426415b3
+
+[2/6] Security Group 'medidesk-api-sg' (sg-727b78393d5790061):
+[
+  {
+    "IpProtocol": "tcp",
+    "FromPort": 80,
+    "ToPort": 80,
+    "UserIdGroupPairs": [],
+    "IpRanges": [
+      {
+        "Description": "HTTP web/API",
+        "CidrIp": "0.0.0.0/0"
+      }
+    ],
+    "Ipv6Ranges": [],
+    "PrefixListIds": []
+  },
+  {
+    "IpProtocol": "tcp",
+    "FromPort": 443,
+    "ToPort": 443,
+    "UserIdGroupPairs": [],
+    "IpRanges": [
+      {
+        "Description": "HTTPS web/API",
+        "CidrIp": "0.0.0.0/0"
+      }
+    ],
+    "Ipv6Ranges": [],
+    "PrefixListIds": []
+  },
+  {
+    "IpProtocol": "tcp",
+    "FromPort": 8000,
+    "ToPort": 8000,
+    "UserIdGroupPairs": [],
+    "IpRanges": [
+      {
+        "Description": "FastAPI API",
+        "CidrIp": "0.0.0.0/0"
+      }
+    ],
+    "Ipv6Ranges": [],
+    "PrefixListIds": []
+  },
+  {
+    "IpProtocol": "tcp",
+    "FromPort": 22,
+    "ToPort": 22,
+    "UserIdGroupPairs": [],
+    "IpRanges": [
+      {
+        "Description": "Internal SSH only",
+        "CidrIp": "10.0.0.0/16"
+      }
+    ],
+    "Ipv6Ranges": [],
+    "PrefixListIds": []
+  }
+]
+
+[3/6] Created EC2 key pair: medidesk-ec2-key (private key material not saved to repo)
+
+[4/6] Created IAM instance profile 'medidesk-ec2-api-profile' -> 'medidesk-ec2-api-role' (arn:aws:iam::000000000000:instance-profile/medidesk-ec2-api-profile)
+
+[5/6] Launched EC2 instance: i-d92b5d7e402e0ab7d
+
+EC2 Instance Summary:
+{
+  "InstanceId": "i-d92b5d7e402e0ab7d",
+  "State": "pending",
+  "InstanceType": "t3.small",
+  "PrivateIpAddress": "10.8.181.133",
+  "PublicIpAddress": "54.214.240.6",
+  "IamInstanceProfile": "arn:aws:iam::000000000000:instance-profile/medidesk-ec2-api-profile",
+  "SecurityGroups": [
+    {
+      "GroupId": "sg-727b78393d5790061",
+      "GroupName": "medidesk-api-sg"
+    }
+  ]
+}
+
+[6/6] Simulated EBS:
+{
+  "VolumeId": "vol-226de026e5dbb1add",
+  "SizeGiB": 8,
+  "VolumeType": "gp3",
+  "State": "creating",
+  "AvailabilityZone": "us-east-1a",
+  "SnapshotId": "snap-9b0fd73ec04cd802d",
+  "SnapshotState": "pending",
+  "SnapshotDescription": "MediDesk EC2 system disk simulation snapshot"
+}
+
+IAM Roles:
+  - medidesk-ec2-api-role
+  - medidesk-lambda-role
+
+S3 Buckets:
+  - medidesk-clinic-files-local
+
+Lambda Functions:
+[
+  {
+    "Name": "medidesk-upload-processor",
+    "Runtime": "python3.11",
+    "Handler": "handler.lambda_handler"
+  }
+]
+
+CloudWatch Log Groups:
+  - /aws/lambda/medidesk-upload-processor

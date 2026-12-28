@@ -1,0 +1,12 @@
+.env
+android/.gradle/
+android/.idea/
+android/build/
+android/app/build/
+android/local.properties
+*.pem
+lambda/*.zip
+__pycache__/
+*.pyc
+backend/.venv/
+.venv/
