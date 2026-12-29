@@ -274,11 +274,10 @@ backend/.venv/bin/python backend/smoke_test.py
 4. Enter `http://<PC-IP>:8000` in the app's **API URL** field on the login screen.
 
 ---
-Uvicorn is running with --host 0.0.0.0 --port 8000 (not 127.0.0.1).
-Windows Firewall allows port 8000 (run once in Administrator PowerShell):
-powershell
+1.Uvicorn is running with --host 0.0.0.0 --port 8000 (not 127.0.0.1).
+2.Windows Firewall allows port 8000 (run once in Administrator PowerShell):
 New-NetFirewallRule -DisplayName "MediDesk API TCP 8000" -Direction Inbound -Protocol TCP -LocalPort 8000 -Action Allow -Profile Domain,Private
-Your Windows network is set to Private (Settings → Network & internet → Wi-Fi / Mobile hotspot → Network profile type → Private).
+3. Your Windows network is set to Private (Settings → Network & internet → Wi-Fi / Mobile hotspot → Network profile type → Private).
 Case 1: Phone and PC on the same Wi-Fi router
 Connect both your PC and phone to the same Wi-Fi network.
 On your PC, run ipconfig in PowerShell and find the IPv4 Address under Wireless LAN adapter Wi-Fi (e.g., 192.168.1.25).
