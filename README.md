@@ -279,7 +279,6 @@ backend/.venv/bin/python backend/smoke_test.py
 1. Connect both your PC and phone to the same Wi-Fi network.
 2. Run `ipconfig` in PowerShell and find the **IPv4 Address** under **`Wireless LAN adapter Wi-Fi`**.
 3. Open `http://<WI-FI-IPV4>:8000/health` in your phone's browser (or enter `http://<WI-FI-IPV4>:8000` in the Android app's **API URL**).  
-   *(If public/university Wi-Fi blocks device-to-device traffic, use Case 2 instead.)*
 
 ### Case 2: Phone Connected to Your PC's Mobile Hotspot (Most Reliable)
 1. Turn on **Mobile Hotspot** on your Windows PC and connect your phone's Wi-Fi to it.
