@@ -310,8 +310,4 @@ backend/.venv/bin/python backend/smoke_test.py
 
 ---
 
-## Submission Checklist
 
-- **Never commit or submit:** `.env`, `LOCALSTACK_AUTH_TOKEN`, private EC2 keys, or `backend/.venv/`.
-- **Docs in `docs/`:** `requirements-and-use-cases.md`, `architecture-and-data-model.md`, `testing-and-evidence.md`, `final-report-template.md`.
-- **Evidence files:** `simulation_output.txt`, `ec2_simulation_output.txt`, `smoke_test.py` output, service screenshots, 5–7 minute demo video, and Final Report PDF.
