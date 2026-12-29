@@ -258,36 +258,36 @@ backend/.venv/bin/python backend/smoke_test.py
 
 ---
 
+
 ## Android / Mobile Access
 
-| Device | API URL |
+| Device / Connection | API URL |
 | --- | --- |
 | Android Studio emulator | `http://10.0.2.2:8000` |
-| Physical phone on PC Mobile Hotspot | `http://<PC-HOTSPOT-IP>:8000` (e.g., `http://192.168.137.1:8000`) |
+| Physical phone on same Wi-Fi router | `http://<WI-FI-IPV4>:8000` (e.g., `http://192.168.1.25:8000`) |
+| Physical phone on PC Mobile Hotspot (most reliable) | `http://192.168.137.1:8000` |
 
-1. Install `MediDesk-Cloud-debug.apk` on your Android phone (or open `android/` in Android Studio).
-2. Connect your phone to your PC's Wi-Fi / Mobile Hotspot and find your PC IPv4 address with `ipconfig`.
-3. Allow TCP port `8000` on Private networks in Windows Firewall (Administrator PowerShell):
+### Common PC Setup (Required for Both)
+1. Start Uvicorn bound to all interfaces (`--host 0.0.0.0 --port 8000`, not `127.0.0.1`).
+2. Allow TCP port `8000` on Private networks in Windows Firewall (Administrator PowerShell):
    ```powershell
    New-NetFirewallRule -DisplayName "MediDesk API TCP 8000" -Direction Inbound -Protocol TCP -LocalPort 8000 -Action Allow -Profile Domain,Private
    ```
-4. Enter `http://<PC-IP>:8000` in the app's **API URL** field on the login screen.
+3. Set your Windows network profile to **Private** (Settings → Network & internet → Wi-Fi / Mobile hotspot → Network profile type → **Private**).
+
+### Case 1: Phone and PC on the Same Wi-Fi Router
+1. Connect both your PC and phone to the same Wi-Fi network.
+2. Run `ipconfig` in PowerShell and find the **IPv4 Address** under **`Wireless LAN adapter Wi-Fi`**.
+3. Open `http://<WI-FI-IPV4>:8000/health` in your phone's browser (or enter `http://<WI-FI-IPV4>:8000` in the Android app's **API URL**).  
+   *(If public/university Wi-Fi blocks device-to-device traffic, use Case 2 instead.)*
+
+### Case 2: Phone Connected to Your PC's Mobile Hotspot (Most Reliable)
+1. Turn on **Mobile Hotspot** on your Windows PC and connect your phone's Wi-Fi to it.
+2. Run `ipconfig` in PowerShell and check **`Local Area Connection* 9`** (or `* 10`) — typically `192.168.137.1`.
+3. Install `MediDesk-Cloud-debug.apk` (or open Chrome on your phone), verify `http://192.168.137.1:8000/health`, and enter `http://192.168.137.1:8000` in the Android app's **API URL** field.
 
 ---
-1.Uvicorn is running with --host 0.0.0.0 --port 8000 (not 127.0.0.1).
-2.Windows Firewall allows port 8000 (run once in Administrator PowerShell):
-New-NetFirewallRule -DisplayName "MediDesk API TCP 8000" -Direction Inbound -Protocol TCP -LocalPort 8000 -Action Allow -Profile Domain,Private
-3. Your Windows network is set to Private (Settings → Network & internet → Wi-Fi / Mobile hotspot → Network profile type → Private).
-Case 1: Phone and PC on the same Wi-Fi router
-Connect both your PC and phone to the same Wi-Fi network.
-On your PC, run ipconfig in PowerShell and find the IPv4 Address under Wireless LAN adapter Wi-Fi (e.g., 192.168.1.25).
-On your phone, open http://<WI-FI-IPV4>:8000/health in Chrome (or enter http://<WI-FI-IPV4>:8000 in the Android app's API URL).
-(Note: On a public/university Wi-Fi that blocks device-to-device traffic, use Case 2 below instead.)
-Case 2: Phone connected to your PC's Mobile Hotspot (Most Reliable)
-On your PC, turn on Mobile Hotspot (Settings → Network & internet → Mobile hotspot).
-Connect your phone's Wi-Fi to your PC's hotspot.
-Run ipconfig in PowerShell and look under Local Area Connection* 9 (or Local Area Connection* 10) — on Windows Mobile Hotspot this is usually 192.168.137.1.
-On your phone, open http://192.168.137.1:8000/health in Chrome (or enter http://192.168.137.1:8000 in the Android app's API URL).
+
 
 ## Daily Start / Stop & Database Reset
 
