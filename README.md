@@ -320,6 +320,7 @@ backend/.venv/bin/python backend/smoke_test.py
 | 4 | Anberber Mengistu | `0712/16` | Frontend HTML/CSS/JS Dashboards |
 | 5 | Abebe Shelema | `0522/16` | Testing, Documentation & Demo Video |
 | 6 | Nabil Jemal | `2131/16` | Docker & LocalStack Environment Setup, EC2/EBS Simulation & Android Verification |
+| 6 | Jallata tolosa | `1665/16/` |  |
 
 ---
 
