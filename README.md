@@ -11,7 +11,7 @@ AWS services, and an optional Kotlin Android client (`MediDesk-Cloud-debug.apk`)
 - **Course:** Cloud Computing — Department of Information Systems
 
 ---
-- **Demo Video (5–7 min):** (https://drive.google.com/file/d/181NFDZEcQO51SPZ7sJ37XCVVkGoF0Lwc/view?usp=sharing)
+- **Video record (9 min):** (https://drive.google.com/file/d/181NFDZEcQO51SPZ7sJ37XCVVkGoF0Lwc/view?usp=sharing)
 
 ## Overall Architecture
 
